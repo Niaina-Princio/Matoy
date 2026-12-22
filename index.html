@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déclaration de guerre 🔥</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg,#080808,#450000,#100000);
+    font-family: Georgia,serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    color: #ff7777;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #ff2929;
+    font-size: clamp(27px,6vw,43px);
+    margin-bottom: 35px;
+    text-shadow: 0 0 20px red;
+}
+
+.envelope-area {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.envelope {
+    width: min(320px,85vw);
+    height: 190px;
+    position: relative;
+    background: #8b1111;
+    border-radius: 5px;
+    box-shadow: 0 15px 45px #000;
+    cursor: pointer;
+}
+
+.front {
+    position: absolute;
+    inset: 0;
+    background: #b51c1c;
+    clip-path: polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+    z-index: 3;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #ef4545;
+    clip-path: polygon(0 0,100% 0,50% 65%);
+    transform-origin: top;
+    transition: transform .9s;
+    z-index: 4;
+}
+
+.heart-seal {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 35px;
+    z-index: 5;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .heart-seal {
+    opacity: 0;
+}
+
+.letter {
+    background: linear-gradient(145deg,#222,#3a1111);
+    color: white;
+    width: 100%;
+    border: 2px solid #ff2929;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 10px auto;
+    box-shadow: 0 0 35px #b00000;
+    display: none;
+    animation: appear 1.2s ease;
+    text-align: left;
+    line-height: 1.9;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(35px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.letter h2 {
+    text-align: center;
+    color: #ff3939;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 15px;
+    margin-bottom: 17px;
+}
+
+.signature {
+    text-align: right;
+    color: #ff5555;
+    margin-top: 25px;
+    font-size: 19px;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#a00000,#ff2929);
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.hint {
+    margin-top: 15px;
+    color: #ffaaaa;
+    font-size: 13px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:480px) {
+    .letter {padding:22px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="subtitle">⚠️ MESSAGE DE DÉFI ⚠️</div>
+
+<h1>🔥 LETTRE DE GUERRE 🔥</h1>
+
+<div class="envelope-area" id="envelopeArea">
+<div class="envelope" id="envelope">
+<div class="flap"></div>
+<div class="heart-seal">⚔️</div>
+<div class="front"></div>
+</div>
+</div>
+
+<p class="hint" id="hint">
+Une déclaration t'attend...
+</p>
+
+<button id="openBtn" onclick="openLetter()">
+OUVRIR LE MESSAGE ⚔️
+</button>
+
+<div class="letter" id="letter">
+
+<h2>⚔️ DÉCLARATION DE GUERRE ⚔️</h2>
+
+<div id="letterText"></div>
+
+<div class="signature">
+Prépare-toi pour le défi,<br>
+Ton rival 🔥
+</div>
+
+<button onclick="replayLetter()">
+RELIRE LE MESSAGE 🔥
+</button>
+
+</div>
+</div>
+
+<script>
+
+const message = [
+
+`Écoute bien, je vais te dire quelque chose. Aujourd'hui, je ne viens pas pour discuter, je viens pour lancer un défi !`,
+
+`Depuis le début, tu parles beaucoup, tu fais beaucoup de promesses, mais maintenant, il est temps de montrer ce que tu sais faire.`,
+
+`Tu te crois imbattable ? Tu penses être le meilleur ? Alors prouve-le dans une partie de Free Fire !`,
+
+`Je ne cherche pas les excuses, je ne cherche pas les disputes. Je veux simplement un vrai duel, avec du respect et du fair-play.`,
+
+`Pas besoin de raconter des histoires, pas besoin de faire le malin dans le lobby. Le résultat parlera à notre place.`,
+
+`Si tu gagnes, je reconnaîtrai ta victoire. Mais si je gagne, prépare-toi à entendre le mot BOOYAH !`,
+
+`Que le meilleur gagne ! Pas de triche, pas d'insultes, juste du talent et du respect.`,
+
+`Alors, accepte-tu ce défi ? Rendez-vous sur le champ de bataille virtuel !`,
+
+`CE N'EST PAS UNE MENACE, C'EST UN DÉFI ! 🔥`,
+
+`⚔️ QUE LE COMBAT COMMENCE ! ⚔️`
+
+];
+
+let opened = false;
+let typingTimer;
+
+function openLetter() {
+if(opened) return;
+opened = true;
+
+document.getElementById("envelope").classList.add("open");
+document.getElementById("openBtn").classList.add("hidden");
+document.getElementById("hint").classList.add("hidden");
+
+setTimeout(() => {
+document.getElementById("envelopeArea").classList.add("hidden");
+document.getElementById("letter").style.display = "block";
+typeMessage();
+},1000);
+
+heartRain();
+}
+
+function typeMessage() {
+const container = document.getElementById("letterText");
+container.innerHTML = "";
+
+let paragraph = 0;
+let character = 0;
+
+function type() {
+if(paragraph >= message.length) return;
+
+if(character === 0) {
+const p = document.createElement("p");
+p.id = "current";
+container.appendChild(p);
+}
+
+const current = document.getElementById("current");
+current.textContent += message[paragraph][character];
+character++;
+
+if(character >= message[paragraph].length) {
+paragraph++;
+character = 0;
+typingTimer = setTimeout(type,700);
+} else {
+typingTimer = setTimeout(type,25);
+}
+}
+
+type();
+}
+
+function heartRain() {
+const symbols = ["🔥","⚔️","💥","🏆"];
+
+for(let i=0;i<35;i++) {
+setTimeout(() => {
+const item = document.createElement("div");
+item.className = "floating";
+item.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+item.style.left = Math.random()*100+"vw";
+item.style.fontSize = (15+Math.random()*25)+"px";
+item.style.animationDuration = (4+Math.random()*5)+"s";
+document.body.appendChild(item);
+setTimeout(()=>item.remove(),10000);
+},i*120);
+}
+}
+
+function replayLetter() {
+clearTimeout(typingTimer);
+typeMessage();
+heartRain();
+}
+
+</script>
+
+</body>
+</html>
